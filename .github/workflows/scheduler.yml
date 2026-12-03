@@ -6,6 +6,10 @@ on:
     - cron: '0 2 * * *' # 台灣早上 10:00：初二、十六拜土地公提醒
   workflow_dispatch:
 
+permissions:
+  actions: write
+  contents: read
+
 jobs:
   run-bot:
     runs-on: ubuntu-latest
@@ -28,3 +32,6 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           python lunar_bot.py
+
+      - name: Keepalive（避免 60 天沒更新被 GitHub 停用排程）
+        uses: liskin/gh-workflow-keepalive@v1
