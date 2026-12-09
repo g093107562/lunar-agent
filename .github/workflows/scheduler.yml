@@ -2,8 +2,8 @@ name: Lunar Daily Remind Bot
 
 on:
   schedule:
-    - cron: '0 0 * * *' # 台灣早上 8:00：初一、十五布施提醒
-    - cron: '0 2 * * *' # 台灣早上 10:00：初二、十六拜土地公提醒
+    - cron: '07 0 * * *' # 台灣早上 8:07：初一、十五布施提醒
+    - cron: '07 2 * * *' # 台灣早上 10:07：初二、十六拜土地公提醒
   workflow_dispatch:
 
 permissions:

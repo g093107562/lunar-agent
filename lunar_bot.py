@@ -7,7 +7,7 @@ from linebot.models import TextSendMessage
 
 # 從 GitHub Secrets 讀取金鑰與 ID
 LINE_CHANNEL_ACCESS_TOKEN = os.environ.get('LINE_CHANNEL_ACCESS_TOKEN')
-# 由 GitHub Actions 傳入是哪一個排程觸發：'0 0 * * *'=早上8點(初一十五)、'0 2 * * *'=早上10點(初二十六)；手動執行時為空，兩種都檢查
+# 由 GitHub Actions 傳入是哪一個排程觸發：'07 0 * * *'=早上8點(初一十五)、'07 2 * * *'=早上10點(初二十六)；手動執行時為空，兩種都檢查
 SCHEDULE = os.environ.get('SCHEDULE', '')
 TW = timezone(timedelta(hours=8))
 
@@ -36,8 +36,8 @@ def check_and_notify():
     print(f"今天是國曆: {datetime.now(TW).strftime('%Y-%m-%d')}，農曆: {month_name}月{day_name}")
 
     # 初一 (1) 或 十五 (15)：布施提醒
-    morning = SCHEDULE in ('', '0 0 * * *')
-    late = SCHEDULE in ('', '0 2 * * *')
+    morning = SCHEDULE in ('', '07 0 * * *')
+    late = SCHEDULE in ('', '07 2 * * *')
 
     if lunar_day in [1, 15] and morning:
         msg = f"🌟 【無限財富與佈施提醒】\n今天是農曆 {month_name}月{day_name}。\n心懷慈悲，廣結善緣，今天記得安排您的「佈施」計畫，累積福德與財富磁場！🙏"
